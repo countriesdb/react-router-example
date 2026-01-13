@@ -1,104 +1,69 @@
-# CountriesDB Widget Test App
+# CountriesDB Widget React Router Example
 
-A React Router app for testing the CountriesDB widget with route navigation and widget reload functionality.
+Example React Router app demonstrating CountriesDB widget integration with client-side routing. Shows how to use `reload: true` option when navigating between routes to ensure the widget properly re-scans the DOM for select elements.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Overview
 
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+This example demonstrates:
+- Using the CountriesDB widget with React Router v7
+- Handling widget reload when navigating between routes
+- Setting up environment variables for the public key
+- Creating multiple routes with country and subdivision selects
 
 ## Getting Started
 
-### Installation
-
-Install the dependencies:
-
+1. Install dependencies:
 ```bash
 npm install
 ```
 
-### Environment Configuration
-
-Create a `.env` file in the root directory with your CountriesDB public key:
-
+2. Create a `.env` file in the root directory:
 ```bash
 VITE_COUNTRIESDB_PUBLIC_KEY=YOUR_PUBLIC_KEY
 ```
 
-### Development
-
-Start the development server with HMR:
-
+3. Run the development server:
 ```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+4. Open your browser to the URL shown in the terminal (usually `http://localhost:5173`)
 
-### Testing Widget Reload
+## Routes
 
-This app includes two test routes to verify widget reload functionality:
+- **`/`** - Home page with navigation links
+- **`/countries`** - Country select widget
+- **`/subdivisions`** - Country and subdivision select widgets (linked)
 
-- **`/countries`** - Tests the country select widget
-- **`/subdivisions`** - Tests the country and subdivision select widgets (linked)
+Navigate between routes to test that the widget properly reloads on route changes.
 
-Navigate between these routes to test that the widget properly reloads and initializes on route changes.
+## Key Code Pattern
 
-## Building for Production
+```typescript
+useEffect(() => {
+  const publicKey = import.meta.env.VITE_COUNTRIESDB_PUBLIC_KEY;
+  
+  (window as any).CountriesDBConfig = {
+    publicKey,
+  };
 
-Create a production build:
-
-```bash
-npm run build
+  // Reload widget when navigating to this route
+  if ((window as any).CountriesWidgetLoad) {
+    (window as any).CountriesWidgetLoad({ reload: true });
+  } else {
+    import('@countriesdb/widget');
+  }
+}, []);
 ```
 
-## Deployment
+The `reload: true` option is important for client-side routing frameworks like React Router, as it ensures the widget re-scans the DOM for select elements after route navigation.
 
-### Docker Deployment
+## Documentation Links
 
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+- [CountriesDB Documentation](https://countriesdb.com/docs)
+- [CountriesDB Widget](https://countriesdb.com/docs/widgets)
+- [React Router Documentation](https://reactrouter.com/)
 
 ---
 
-Built with ❤️ using React Router.
+This example is maintained by **[NAYEE LLC](https://nayee.net)** (the publisher of CountriesDB).
