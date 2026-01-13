@@ -1,6 +1,6 @@
-# Welcome to React Router!
+# CountriesDB Widget Test App
 
-A modern, production-ready template for building full-stack React applications using React Router.
+A React Router app for testing the CountriesDB widget with route navigation and widget reload functionality.
 
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
 
@@ -24,6 +24,14 @@ Install the dependencies:
 npm install
 ```
 
+### Environment Configuration
+
+Create a `.env` file in the root directory with your CountriesDB public key:
+
+```bash
+VITE_COUNTRIESDB_PUBLIC_KEY=YOUR_PUBLIC_KEY
+```
+
 ### Development
 
 Start the development server with HMR:
@@ -33,6 +41,15 @@ npm run dev
 ```
 
 Your application will be available at `http://localhost:5173`.
+
+### Testing Widget Reload
+
+This app includes two test routes to verify widget reload functionality:
+
+- **`/countries`** - Tests the country select widget
+- **`/subdivisions`** - Tests the country and subdivision select widgets (linked)
+
+Navigate between these routes to test that the widget properly reloads and initializes on route changes.
 
 ## Building for Production
 

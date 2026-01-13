@@ -13,3 +13,12 @@ body {
     color-scheme: dark;
   }
 }
+
+select {
+  color: #111827;
+}
+
+select option {
+  color: #111827;
+  background-color: white;
+}
